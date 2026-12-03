@@ -51,7 +51,18 @@ Colours are fixed per data type in every figure: histopathology red, genomics an
 radiology yellow, clinical variables and text green. Bars also carry hatching, so all figures remain
 readable when printed in black and white.
 
-## Running locally
+## Quickest way: one file
+
+`make_all_figures.py` contains everything (style, data, and all 14 figures) in one file:
+
+```bash
+pip install matplotlib numpy pillow
+python make_all_figures.py          # writes figures_out/: <name>.pdf, .png, .tiff and Fig1.tif ... Fig14.tif
+```
+
+Upload the `.pdf` files to the Overleaf project; their names match the `\includegraphics` commands.
+
+## Running locally (separate scripts)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # or: conda env create -f environment.yml
