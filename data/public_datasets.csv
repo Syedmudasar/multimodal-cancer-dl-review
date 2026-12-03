@@ -1,0 +1,9 @@
+acronym,full_name,link,wsi,genomics,transcriptomics,epigenomics,proteomics,clinical,radiology
+TCGA,The Cancer Genome Atlas,https://portal.gdc.cancer.gov/,1,1,1,1,1,1,0
+METABRIC,Molecular Taxonomy of Breast Cancer International Consortium,https://www.cbioportal.org/study/summary?id=brca_metabric,0,1,1,0,0,1,0
+CAMELYON16/17,Cancer Metastases in Lymph Nodes Challenge,https://camelyon17.grand-challenge.org/,1,0,0,0,0,0,0
+PANDA,Prostate cANcer graDe Assessment challenge,https://www.kaggle.com/c/prostate-cancer-grade-assessment,1,0,0,0,0,0,0
+TCIA,The Cancer Imaging Archive,https://www.cancerimagingarchive.net/,0,0,0,0,0,0,1
+BACH,Grand Challenge on Breast Cancer Histology Images,https://iciar2018-challenge.grand-challenge.org/,,,,,,,
+ALL-IDB,Acute Lymphoblastic Leukemia Image Database,https://scotti.di.unimi.it/all/,,,,,,,
+GTEx,Genotype-Tissue Expression project,https://gtexportal.org/,,,,,,,

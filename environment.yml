@@ -1,0 +1,11 @@
+name: review_fig
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - matplotlib>=3.5
+  - numpy
+  - pillow
+  - pip
+  - pip:
+      - pymupdf

@@ -1,0 +1,4 @@
+matplotlib>=3.5
+numpy>=1.21
+pillow>=9.0
+pymupdf>=1.23   # only for scripts/check_fonts.py

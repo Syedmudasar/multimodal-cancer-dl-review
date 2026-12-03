@@ -1,0 +1,19 @@
+model,year,group,task,link,resource
+GSCNN,2018,landmark fusion,prognosis,https://github.com/PathologyDataScience/SCNN,code repository
+MultiSurv,2021,landmark fusion,prognosis,https://github.com/luisvalesilva/multisurv,code repository
+MCAT,2021,landmark fusion,prognosis,https://github.com/mahmoodlab/MCAT,code repository
+Pathomic Fusion,2022,landmark fusion,diagnosis and prognosis,https://github.com/mahmoodlab/PathomicFusion,code repository
+PORPOISE,2022,landmark fusion,prognosis,https://github.com/mahmoodlab/PORPOISE,code repository
+Boehm et al.,2022,landmark fusion,prognosis,https://github.com/kmboehm/onco-fusion,code repository
+DyAM,2022,landmark fusion,treatment response,https://github.com/msk-mind/luna,feature-processing code only; data on Synapse (syn26642505)
+MOTCat,2023,landmark fusion,prognosis,https://github.com/Innse/MOTCat,code repository
+SurvPath,2024,landmark fusion,prognosis,https://github.com/mahmoodlab/SurvPath,code repository
+HECTOR,2024,landmark fusion,prognosis,https://github.com/AIRMEC/HECTOR,code repository
+Phikon,2023,foundation model,encoder,https://github.com/owkin/HistoSSLscaling,code repository
+UNI,2024,foundation model,encoder,https://github.com/mahmoodlab/UNI,code repository
+CONCH,2024,foundation model,encoder,https://github.com/mahmoodlab/CONCH,code repository
+Virchow,2024,foundation model,encoder,https://huggingface.co/paige-ai/Virchow,model weights (access on request)
+Prov-GigaPath,2024,foundation model,encoder,https://github.com/prov-gigapath/prov-gigapath,code repository
+CHIEF,2024,foundation model,encoder,https://github.com/hms-dbmi/CHIEF,code repository
+MUSK,2025,foundation model,encoder,https://github.com/lilab-stanford/MUSK,code repository
+TITAN,2025,foundation model,encoder,https://github.com/mahmoodlab/TITAN,code repository
