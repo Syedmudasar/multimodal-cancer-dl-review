@@ -12,7 +12,7 @@ from style import save
 N_IDENTIFIED = None
 N_AFTER_DEDUP = None
 N_FULLTEXT = None
-N_INCLUDED = 149
+N_INCLUDED = 152
 N_MODELS, N_FUSION, N_FM, N_DATA = 32, 10, 8, 5
 N_CODE = "17 of 18"
 
