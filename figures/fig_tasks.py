@@ -1,12 +1,12 @@
-"""Clinical task addressed by the 44 models charted in the review
-(34 models in the six paradigm tables + 10 landmark fusion models). Read from models_coded.csv."""
+"""Clinical task addressed by the 42 models charted in the review
+(32 models in the six paradigm tables + 10 landmark fusion models). Read from models_coded.csv."""
 import collections
 import numpy as np
 import matplotlib.pyplot as plt
 from style import save, load_models, width, TASK_ORDER, TASK_LABEL, TASK_COLOUR, TASK_TEXT
 
 R = [r for r in load_models() if r["family"] != "Foundation model"]
-assert len(R) == 44
+assert len(R) == 42
 c = collections.Counter(r["task"] for r in R)
 vals = [c[k] for k in TASK_ORDER]
 fig, ax = plt.subplots(figsize=(width(0.78), 2.5))

@@ -1,4 +1,4 @@
-"""Models charted in the review by publication year: (a) all 52 models; (b) per architecture family,
+"""Models charted in the review by publication year: (a) all 50 models; (b) per architecture family,
 as a table-style heat map with the count in every cell (readable in black and white).
 Year = year of the cited source or the year given in the landmark/foundation-model tables."""
 import collections
@@ -8,7 +8,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from style import save, load_models, grid_y, width, FAMILY_ORDER, NEUTRAL
 
 R = load_models()
-years = [str(y) for y in range(2016, 2026)]
+years = [str(y) for y in range(2018, 2026)]
 tot = collections.Counter(r["year"] for r in R)
 fig, (a, b) = plt.subplots(2, 1, figsize=(width(1), 4.9), gridspec_kw=dict(height_ratios=[1, 1.45], hspace=0.5))
 bars = a.bar(years, [tot[y] for y in years], color=NEUTRAL, width=0.55, zorder=3)

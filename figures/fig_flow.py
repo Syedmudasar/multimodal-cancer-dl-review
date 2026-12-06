@@ -12,8 +12,8 @@ from style import save
 N_IDENTIFIED = None
 N_AFTER_DEDUP = None
 N_FULLTEXT = None
-N_INCLUDED = 148
-N_MODELS, N_FUSION, N_FM, N_DATA = 34, 10, 8, 5
+N_INCLUDED = 145
+N_MODELS, N_FUSION, N_FM, N_DATA = 32, 10, 8, 5
 N_CODE = "17 of 18"
 
 def n(v):

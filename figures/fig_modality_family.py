@@ -1,4 +1,4 @@
-"""Input modalities per architecture family, 44 models (34 paradigm-table models + 10 landmark
+"""Input modalities per architecture family, 42 models (32 paradigm-table models + 10 landmark
 fusion models). A model is counted once for every modality category it uses.
 Bars use the fixed data-type colours and hatching of style.MODALITY. Read from models_coded.csv."""
 import numpy as np

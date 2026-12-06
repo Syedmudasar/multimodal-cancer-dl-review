@@ -1,4 +1,4 @@
-"""Clinical task per architecture family (stacked bars), 44 models: 34 paradigm-table models
+"""Clinical task per architecture family (stacked bars), 42 models: 32 paradigm-table models
 + 10 landmark fusion models. Read from models_coded.csv."""
 import collections
 import numpy as np

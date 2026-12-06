@@ -1,15 +1,15 @@
 """Sources reviewed: (a) by publication year, (b) by publisher (DOI prefix).
-n = 148 = reference list (155) minus 7 methodological references
+n = 145 = reference list (152) minus 7 methodological references
 (PRISMA-ScR, SANRA, Saibene et al., Kvamme et al., Goldstein & Langholz, Hallmark gene sets, PAM50)."""
 import matplotlib.pyplot as plt
 from style import save, grid_y, grid_x, width, NEUTRAL
 
-YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 11,
-         "2022": 13, "2023": 24, "2024": 47, "2025": 16, "2026": 2, "n.d.": 1}
-PUBLISHERS = {"Nature Portfolio": 33, "Springer / BMC": 22, "MDPI": 21, "Elsevier": 16, "IEEE": 15,
+YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 10,
+         "2022": 12, "2023": 24, "2024": 46, "2025": 16, "2026": 2, "n.d.": 1}
+PUBLISHERS = {"Nature Portfolio": 33, "Springer / BMC": 22, "MDPI": 20, "Elsevier": 14, "IEEE": 15,
               "Oxford Univ. Press": 6, "arXiv": 6, "ACM": 4, "bioRxiv / medRxiv": 2, "Wiley": 1,
               "Other or no DOI": 22}
-assert sum(YEARS.values()) == 148 and sum(PUBLISHERS.values()) == 148
+assert sum(YEARS.values()) == 145 and sum(PUBLISHERS.values()) == 145
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(width(1), 2.9), gridspec_kw=dict(width_ratios=[1.1, 1], wspace=0.55))
 bars = a.bar(list(YEARS), list(YEARS.values()), color=NEUTRAL, width=0.62, zorder=3)

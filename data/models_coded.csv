@@ -8,46 +8,44 @@ id,source_table,model,citation_key,year,family,task,genomics_omics,histopatholog
 7,CNN,SPGGAN-augmented CNN (melanoma),r1,2020,CNN,Diagnosis/classification,0,0,0,0,1,not named
 8,CNN,Graph CNNs on molecular networks,r21,2021,CNN,Diagnosis and prognosis,1,0,0,0,0,not named
 9,RNN,GRU-RNN,r14,2023,RNN,Diagnosis/classification,1,0,0,0,0,not named
-10,RNN,Hybrid CNN-RNN (Gleason),r77,2019,RNN,Diagnosis/classification,0,1,0,0,0,not named
-11,RNN,DeepGene,r111,2016,RNN,Diagnosis/classification,1,0,0,0,0,not named
-12,RNN,CNN-RNN (thermography),r68,2024,RNN,Diagnosis/classification,0,0,0,0,1,not named
-13,RNN,1D-CNN + BiGRU,r2,2024,RNN,Diagnosis/classification,1,0,0,0,0,TCGA
-14,Transformer,T-GEM,r114,2022,Transformer,Diagnosis/classification,1,0,0,0,0,not named
-15,Transformer,ViT-HER2,r103,2025,Transformer,Treatment response/planning,1,1,0,0,0,not named
-16,Transformer,Multi-Scale transformer,r116,2025,Transformer,Treatment response/planning,1,0,1,1,0,not named
-17,Transformer,CanNS,r30,2025,Transformer,Diagnosis/classification,0,0,1,0,0,not named
-18,Autoencoder,Multi-omics VAE,r18,2018,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
-19,Autoencoder,VAE anomaly detector,r84,2024,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA; GTEx
-20,Autoencoder,Self-organising AE,r76,2020,Autoencoder,Diagnosis/classification,1,0,0,0,0,not named
-21,Autoencoder,RN-Autoencoder,r12,2023,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
-22,Autoencoder,IGDACA,r24,2024,Autoencoder,Prognosis/survival,1,0,1,0,0,not named
-23,Autoencoder,Prognosis DL (including VAE),r60,2024,Autoencoder,Prognosis/survival,1,0,0,1,0,not named
-24,Autoencoder,Tybalt VAE,r107,2018,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA
-25,Autoencoder,Integrative VAE,r88,2019,Autoencoder,Diagnosis and prognosis,1,0,0,0,0,METABRIC
-26,GNN,M-GNN,r100,2025,GNN,Diagnosis/classification,1,0,0,1,0,not named
-27,GNN,CDA-GNN,r17,2025,GNN,Diagnosis/classification,0,1,0,0,0,BACH
-28,GNN,Multimodal GNN framework,r51,2024,GNN,Diagnosis/classification,1,0,0,0,0,not named
-29,GNN,Hierarchical GNN (protein communities),r115,2025,GNN,Biomarker discovery,1,0,0,0,0,not named
-30,GNN,GNNMutation,r74,2025,GNN,Diagnosis/classification,1,0,0,0,0,not named
-31,GNN,GCN (ALNM),r4,2025,GNN,Diagnosis/classification,0,1,1,0,0,not named
-32,LLM,VLM for endometrial cancer,r92,2024,LLM,Diagnosis/classification,0,0,1,1,0,not named
-33,LLM,Breast classification with LLMs,r37,2024,LLM,Diagnosis/classification,0,0,0,1,0,not named
-34,LLM,Bladder cancer CRD model,r93,2024,LLM,Prognosis/survival,0,0,1,1,0,not named
-35,Fusion,GSCNN,nMobadersany,2018,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-36,Fusion,MultiSurv,nMultiSurv,2021,Landmark fusion,Prognosis/survival,1,1,0,1,0,TCGA
-37,Fusion,MCAT,r19,2021,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-38,Fusion,Pathomic Fusion,nPathomic,2022,Landmark fusion,Diagnosis and prognosis,1,1,0,0,0,TCGA
-39,Fusion,PORPOISE,nPORPOISE,2022,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-40,Fusion,Boehm et al.,nBoehm,2022,Landmark fusion,Prognosis/survival,1,1,1,1,0,TCGA; institutional (MSKCC)
-41,Fusion,DyAM (Vanguri et al.),nVanguri,2022,Landmark fusion,Treatment response/planning,1,1,1,0,0,institutional
-42,Fusion,MOTCat,nMOTCat,2023,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-43,Fusion,SurvPath,nSurvPath,2024,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-44,Fusion,HECTOR,nHECTOR,2024,Landmark fusion,Prognosis/survival,0,1,0,1,0,institutional (8 cohorts)
-45,FM,Phikon,nPhikon,2023,Foundation model,Encoder (pretraining),0,1,0,0,0,TCGA
-46,FM,UNI,nUNI,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-47,FM,CONCH,nCONCH,2024,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
-48,FM,Virchow,nVirchow,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-49,FM,Prov-GigaPath,nGigaPath,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-50,FM,CHIEF,nCHIEF,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-51,FM,MUSK,nMUSK,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
-52,FM,TITAN,nTITAN,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+10,RNN,Hybrid CNN-LSTM-VGG16 (Gleason),r77,2019,RNN,Diagnosis/classification,0,1,0,0,0,not named
+11,RNN,CNN-RNN (thermography),r68,2024,RNN,Diagnosis/classification,0,0,0,0,1,not named
+12,RNN,"1D-CNN + RNN (GRU, BiLSTM)",r2,2024,RNN,Diagnosis/classification,1,0,0,0,0,CuMiDa (GEO microarray)
+13,Transformer,T-GEM,r114,2022,Transformer,Diagnosis/classification,1,0,0,0,0,not named
+14,Transformer,ViT-HER2,r103,2025,Transformer,Treatment response/planning,1,1,0,0,0,not named
+15,Transformer,Multi-Scale transformer,r116,2025,Transformer,Treatment response/planning,1,0,1,1,0,not named
+16,Transformer,CanNS,r30,2025,Transformer,Diagnosis/classification,0,0,1,0,0,not named
+17,Autoencoder,Multi-omics autoencoder,r18,2018,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
+18,Autoencoder,VAE anomaly detector,r84,2024,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA; GTEx
+19,Autoencoder,Self-organising AE,r76,2020,Autoencoder,Diagnosis/classification,1,0,0,0,0,not named
+20,Autoencoder,RN-Autoencoder,r12,2023,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
+21,Autoencoder,IGDACA,r24,2024,Autoencoder,Prognosis/survival,1,0,1,0,0,not named
+22,Autoencoder,Prognosis DL (including VAE),r60,2024,Autoencoder,Prognosis/survival,1,0,0,1,0,not named
+23,Autoencoder,Tybalt VAE,r107,2018,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA
+24,Autoencoder,Integrative VAE,r88,2019,Autoencoder,Diagnosis and prognosis,1,0,0,0,0,METABRIC
+25,GNN,M-GNN,r100,2025,GNN,Diagnosis/classification,1,0,0,1,0,not named
+26,GNN,CDA-GNN,r17,2025,GNN,Diagnosis/classification,0,1,0,0,0,BACH
+27,GNN,Multimodal GNN framework,r51,2024,GNN,Diagnosis/classification,1,0,0,0,0,not named
+28,GNN,Hierarchical GNN (protein communities),r115,2025,GNN,Biomarker discovery,1,0,0,0,0,not named
+29,GNN,GNNMutation,r74,2025,GNN,Diagnosis/classification,1,0,0,0,0,not named
+30,GNN,GCN (ALNM),r4,2025,GNN,Diagnosis/classification,0,1,1,0,0,not named
+31,LLM,VLM for endometrial cancer,r92,2024,LLM,Diagnosis/classification,0,0,1,1,0,not named
+32,LLM,Bladder cancer CRD model,r93,2024,LLM,Prognosis/survival,0,0,1,1,0,not named
+33,Fusion,GSCNN,nMobadersany,2018,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+34,Fusion,MultiSurv,nMultiSurv,2021,Landmark fusion,Prognosis/survival,1,1,0,1,0,TCGA
+35,Fusion,MCAT,r19,2021,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+36,Fusion,Pathomic Fusion,nPathomic,2022,Landmark fusion,Diagnosis and prognosis,1,1,0,0,0,TCGA
+37,Fusion,PORPOISE,nPORPOISE,2022,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+38,Fusion,Boehm et al.,nBoehm,2022,Landmark fusion,Prognosis/survival,1,1,1,1,0,TCGA; institutional (MSKCC)
+39,Fusion,DyAM (Vanguri et al.),nVanguri,2022,Landmark fusion,Treatment response/planning,1,1,1,0,0,institutional
+40,Fusion,MOTCat,nMOTCat,2023,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+41,Fusion,SurvPath,nSurvPath,2024,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+42,Fusion,HECTOR,nHECTOR,2024,Landmark fusion,Prognosis/survival,0,1,0,1,0,institutional (8 cohorts)
+43,FM,Phikon,nPhikon,2023,Foundation model,Encoder (pretraining),0,1,0,0,0,TCGA
+44,FM,UNI,nUNI,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+45,FM,CONCH,nCONCH,2024,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+46,FM,Virchow,nVirchow,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+47,FM,Prov-GigaPath,nGigaPath,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+48,FM,CHIEF,nCHIEF,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+49,FM,MUSK,nMUSK,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+50,FM,TITAN,nTITAN,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named

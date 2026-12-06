@@ -1,4 +1,4 @@
-r"""
+"""
 Generate every figure of the review
 "Multimodal deep learning for cancer diagnosis and prognosis: A methodological review of
 architectures, fusion strategies, and foundation models".
@@ -118,49 +118,47 @@ MODELS_CSV = """id,source_table,model,citation_key,year,family,task,genomics_omi
 7,CNN,SPGGAN-augmented CNN (melanoma),r1,2020,CNN,Diagnosis/classification,0,0,0,0,1,not named
 8,CNN,Graph CNNs on molecular networks,r21,2021,CNN,Diagnosis and prognosis,1,0,0,0,0,not named
 9,RNN,GRU-RNN,r14,2023,RNN,Diagnosis/classification,1,0,0,0,0,not named
-10,RNN,Hybrid CNN-RNN (Gleason),r77,2019,RNN,Diagnosis/classification,0,1,0,0,0,not named
-11,RNN,DeepGene,r111,2016,RNN,Diagnosis/classification,1,0,0,0,0,not named
-12,RNN,CNN-RNN (thermography),r68,2024,RNN,Diagnosis/classification,0,0,0,0,1,not named
-13,RNN,1D-CNN + BiGRU,r2,2024,RNN,Diagnosis/classification,1,0,0,0,0,TCGA
-14,Transformer,T-GEM,r114,2022,Transformer,Diagnosis/classification,1,0,0,0,0,not named
-15,Transformer,ViT-HER2,r103,2025,Transformer,Treatment response/planning,1,1,0,0,0,not named
-16,Transformer,Multi-Scale transformer,r116,2025,Transformer,Treatment response/planning,1,0,1,1,0,not named
-17,Transformer,CanNS,r30,2025,Transformer,Diagnosis/classification,0,0,1,0,0,not named
-18,Autoencoder,Multi-omics VAE,r18,2018,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
-19,Autoencoder,VAE anomaly detector,r84,2024,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA; GTEx
-20,Autoencoder,Self-organising AE,r76,2020,Autoencoder,Diagnosis/classification,1,0,0,0,0,not named
-21,Autoencoder,RN-Autoencoder,r12,2023,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
-22,Autoencoder,IGDACA,r24,2024,Autoencoder,Prognosis/survival,1,0,1,0,0,not named
-23,Autoencoder,Prognosis DL (including VAE),r60,2024,Autoencoder,Prognosis/survival,1,0,0,1,0,not named
-24,Autoencoder,Tybalt VAE,r107,2018,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA
-25,Autoencoder,Integrative VAE,r88,2019,Autoencoder,Diagnosis and prognosis,1,0,0,0,0,METABRIC
-26,GNN,M-GNN,r100,2025,GNN,Diagnosis/classification,1,0,0,1,0,not named
-27,GNN,CDA-GNN,r17,2025,GNN,Diagnosis/classification,0,1,0,0,0,BACH
-28,GNN,Multimodal GNN framework,r51,2024,GNN,Diagnosis/classification,1,0,0,0,0,not named
-29,GNN,Hierarchical GNN (protein communities),r115,2025,GNN,Biomarker discovery,1,0,0,0,0,not named
-30,GNN,GNNMutation,r74,2025,GNN,Diagnosis/classification,1,0,0,0,0,not named
-31,GNN,GCN (ALNM),r4,2025,GNN,Diagnosis/classification,0,1,1,0,0,not named
-32,LLM,VLM for endometrial cancer,r92,2024,LLM,Diagnosis/classification,0,0,1,1,0,not named
-33,LLM,Breast classification with LLMs,r37,2024,LLM,Diagnosis/classification,0,0,0,1,0,not named
-34,LLM,Bladder cancer CRD model,r93,2024,LLM,Prognosis/survival,0,0,1,1,0,not named
-35,Fusion,GSCNN,nMobadersany,2018,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-36,Fusion,MultiSurv,nMultiSurv,2021,Landmark fusion,Prognosis/survival,1,1,0,1,0,TCGA
-37,Fusion,MCAT,r19,2021,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-38,Fusion,Pathomic Fusion,nPathomic,2022,Landmark fusion,Diagnosis and prognosis,1,1,0,0,0,TCGA
-39,Fusion,PORPOISE,nPORPOISE,2022,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-40,Fusion,Boehm et al.,nBoehm,2022,Landmark fusion,Prognosis/survival,1,1,1,1,0,TCGA; institutional (MSKCC)
-41,Fusion,DyAM (Vanguri et al.),nVanguri,2022,Landmark fusion,Treatment response/planning,1,1,1,0,0,institutional
-42,Fusion,MOTCat,nMOTCat,2023,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-43,Fusion,SurvPath,nSurvPath,2024,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
-44,Fusion,HECTOR,nHECTOR,2024,Landmark fusion,Prognosis/survival,0,1,0,1,0,institutional (8 cohorts)
-45,FM,Phikon,nPhikon,2023,Foundation model,Encoder (pretraining),0,1,0,0,0,TCGA
-46,FM,UNI,nUNI,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-47,FM,CONCH,nCONCH,2024,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
-48,FM,Virchow,nVirchow,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-49,FM,Prov-GigaPath,nGigaPath,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-50,FM,CHIEF,nCHIEF,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
-51,FM,MUSK,nMUSK,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
-52,FM,TITAN,nTITAN,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+10,RNN,Hybrid CNN-LSTM-VGG16 (Gleason),r77,2019,RNN,Diagnosis/classification,0,1,0,0,0,not named
+11,RNN,CNN-RNN (thermography),r68,2024,RNN,Diagnosis/classification,0,0,0,0,1,not named
+12,RNN,"1D-CNN + RNN (GRU, BiLSTM)",r2,2024,RNN,Diagnosis/classification,1,0,0,0,0,CuMiDa (GEO microarray)
+13,Transformer,T-GEM,r114,2022,Transformer,Diagnosis/classification,1,0,0,0,0,not named
+14,Transformer,ViT-HER2,r103,2025,Transformer,Treatment response/planning,1,1,0,0,0,not named
+15,Transformer,Multi-Scale transformer,r116,2025,Transformer,Treatment response/planning,1,0,1,1,0,not named
+16,Transformer,CanNS,r30,2025,Transformer,Diagnosis/classification,0,0,1,0,0,not named
+17,Autoencoder,Multi-omics autoencoder,r18,2018,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
+18,Autoencoder,VAE anomaly detector,r84,2024,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA; GTEx
+19,Autoencoder,Self-organising AE,r76,2020,Autoencoder,Diagnosis/classification,1,0,0,0,0,not named
+20,Autoencoder,RN-Autoencoder,r12,2023,Autoencoder,Prognosis/survival,1,0,0,0,0,not named
+21,Autoencoder,IGDACA,r24,2024,Autoencoder,Prognosis/survival,1,0,1,0,0,not named
+22,Autoencoder,Prognosis DL (including VAE),r60,2024,Autoencoder,Prognosis/survival,1,0,0,1,0,not named
+23,Autoencoder,Tybalt VAE,r107,2018,Autoencoder,Diagnosis/classification,1,0,0,0,0,TCGA
+24,Autoencoder,Integrative VAE,r88,2019,Autoencoder,Diagnosis and prognosis,1,0,0,0,0,METABRIC
+25,GNN,M-GNN,r100,2025,GNN,Diagnosis/classification,1,0,0,1,0,not named
+26,GNN,CDA-GNN,r17,2025,GNN,Diagnosis/classification,0,1,0,0,0,BACH
+27,GNN,Multimodal GNN framework,r51,2024,GNN,Diagnosis/classification,1,0,0,0,0,not named
+28,GNN,Hierarchical GNN (protein communities),r115,2025,GNN,Biomarker discovery,1,0,0,0,0,not named
+29,GNN,GNNMutation,r74,2025,GNN,Diagnosis/classification,1,0,0,0,0,not named
+30,GNN,GCN (ALNM),r4,2025,GNN,Diagnosis/classification,0,1,1,0,0,not named
+31,LLM,VLM for endometrial cancer,r92,2024,LLM,Diagnosis/classification,0,0,1,1,0,not named
+32,LLM,Bladder cancer CRD model,r93,2024,LLM,Prognosis/survival,0,0,1,1,0,not named
+33,Fusion,GSCNN,nMobadersany,2018,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+34,Fusion,MultiSurv,nMultiSurv,2021,Landmark fusion,Prognosis/survival,1,1,0,1,0,TCGA
+35,Fusion,MCAT,r19,2021,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+36,Fusion,Pathomic Fusion,nPathomic,2022,Landmark fusion,Diagnosis and prognosis,1,1,0,0,0,TCGA
+37,Fusion,PORPOISE,nPORPOISE,2022,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+38,Fusion,Boehm et al.,nBoehm,2022,Landmark fusion,Prognosis/survival,1,1,1,1,0,TCGA; institutional (MSKCC)
+39,Fusion,DyAM (Vanguri et al.),nVanguri,2022,Landmark fusion,Treatment response/planning,1,1,1,0,0,institutional
+40,Fusion,MOTCat,nMOTCat,2023,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+41,Fusion,SurvPath,nSurvPath,2024,Landmark fusion,Prognosis/survival,1,1,0,0,0,TCGA
+42,Fusion,HECTOR,nHECTOR,2024,Landmark fusion,Prognosis/survival,0,1,0,1,0,institutional (8 cohorts)
+43,FM,Phikon,nPhikon,2023,Foundation model,Encoder (pretraining),0,1,0,0,0,TCGA
+44,FM,UNI,nUNI,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+45,FM,CONCH,nCONCH,2024,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+46,FM,Virchow,nVirchow,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+47,FM,Prov-GigaPath,nGigaPath,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+48,FM,CHIEF,nCHIEF,2024,Foundation model,Encoder (pretraining),0,1,0,0,0,not named
+49,FM,MUSK,nMUSK,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
+50,FM,TITAN,nTITAN,2025,Foundation model,Encoder (pretraining),0,1,0,1,0,not named
 """
 
 # =============================================================================
@@ -177,8 +175,8 @@ def make_fig_flow():
     N_IDENTIFIED = None
     N_AFTER_DEDUP = None
     N_FULLTEXT = None
-    N_INCLUDED = 148
-    N_MODELS, N_FUSION, N_FM, N_DATA = 34, 10, 8, 5
+    N_INCLUDED = 145
+    N_MODELS, N_FUSION, N_FM, N_DATA = 32, 10, 8, 5
     N_CODE = "17 of 18"
 
     def n(v):
@@ -234,15 +232,15 @@ def make_fig_flow():
 # =============================================================================
 def make_fig_sources():
     """Sources reviewed: (a) by publication year, (b) by publisher (DOI prefix).
-    n = 148 = reference list (155) minus 7 methodological references
+    n = 145 = reference list (152) minus 7 methodological references
     (PRISMA-ScR, SANRA, Saibene et al., Kvamme et al., Goldstein & Langholz, Hallmark gene sets, PAM50)."""
     reset_style()
-    YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 11,
-             "2022": 13, "2023": 24, "2024": 47, "2025": 16, "2026": 2, "n.d.": 1}
-    PUBLISHERS = {"Nature Portfolio": 33, "Springer / BMC": 22, "MDPI": 21, "Elsevier": 16, "IEEE": 15,
+    YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 10,
+             "2022": 12, "2023": 24, "2024": 46, "2025": 16, "2026": 2, "n.d.": 1}
+    PUBLISHERS = {"Nature Portfolio": 33, "Springer / BMC": 22, "MDPI": 20, "Elsevier": 14, "IEEE": 15,
                   "Oxford Univ. Press": 6, "arXiv": 6, "ACM": 4, "bioRxiv / medRxiv": 2, "Wiley": 1,
                   "Other or no DOI": 22}
-    assert sum(YEARS.values()) == 148 and sum(PUBLISHERS.values()) == 148
+    assert sum(YEARS.values()) == 145 and sum(PUBLISHERS.values()) == 145
 
     fig, (a, b) = plt.subplots(1, 2, figsize=(width(1), 2.9), gridspec_kw=dict(width_ratios=[1.1, 1], wspace=0.55))
     bars = a.bar(list(YEARS), list(YEARS.values()), color=NEUTRAL, width=0.62, zorder=3)
@@ -752,11 +750,11 @@ def make_fig4_hexafuse():
 # Figure 8: fig_tasks
 # =============================================================================
 def make_fig_tasks():
-    """Clinical task addressed by the 44 models charted in the review
-    (34 models in the six paradigm tables + 10 landmark fusion models). Read from models_coded.csv."""
+    """Clinical task addressed by the 42 models charted in the review
+    (32 models in the six paradigm tables + 10 landmark fusion models). Read from models_coded.csv."""
     reset_style()
     R = [r for r in load_models() if r["family"] != "Foundation model"]
-    assert len(R) == 44
+    assert len(R) == 42
     c = collections.Counter(r["task"] for r in R)
     vals = [c[k] for k in TASK_ORDER]
     fig, ax = plt.subplots(figsize=(width(0.78), 2.5))
@@ -777,7 +775,7 @@ def make_fig_tasks():
 # Figure 9: fig_task_family
 # =============================================================================
 def make_fig_task_family():
-    """Clinical task per architecture family (stacked bars), 44 models: 34 paradigm-table models
+    """Clinical task per architecture family (stacked bars), 42 models: 32 paradigm-table models
     + 10 landmark fusion models. Read from models_coded.csv."""
     reset_style()
     R = [r for r in load_models() if r["family"] != "Foundation model"]
@@ -801,18 +799,18 @@ def make_fig_task_family():
 # Figure 10: fig_arch_pie
 # =============================================================================
 def make_fig_arch_pie():
-    """Deep-learning architecture types of the 52 models charted in the review (six paradigm tables,
+    """Deep-learning architecture types of the 50 models charted in the review (six paradigm tables,
     landmark fusion models, pathology foundation models). Horizontal bars, one neutral colour.
     (File name kept from the earlier pie-chart version.) Read from models_coded.csv."""
     reset_style()
-    R = load_models(); assert len(R) == 52
+    R = load_models(); assert len(R) == 50
     c = collections.Counter(r["family"] for r in R)
     labels = {"Landmark fusion": "Landmark multimodal fusion model", "Foundation model": "Pathology foundation model"}
     fams = FAMILY_ORDER[::-1]
     fig, ax = plt.subplots(figsize=(width(0.8), 2.5))
     bars = ax.barh([labels.get(f, f) for f in fams], [c[f] for f in fams], color=NEUTRAL, height=0.62, zorder=3)
     ax.bar_label(bars, labels=[f"{c[f]} ({c[f] / len(R):.0%})" for f in fams], padding=2, fontsize=7.5)
-    ax.set_xlabel("Number of models (n = 52)"); ax.set_xlim(0, 12); grid_x(ax); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Number of models (n = 50)"); ax.set_xlim(0, 12); grid_x(ax); ax.tick_params(axis="y", length=0)
     save(fig, "fig_arch_pie")
 
 
@@ -820,12 +818,12 @@ def make_fig_arch_pie():
 # Figure 11: fig_arch_year
 # =============================================================================
 def make_fig_arch_year():
-    """Models charted in the review by publication year: (a) all 52 models; (b) per architecture family,
+    """Models charted in the review by publication year: (a) all 50 models; (b) per architecture family,
     as a table-style heat map with the count in every cell (readable in black and white).
     Year = year of the cited source or the year given in the landmark/foundation-model tables."""
     reset_style()
     R = load_models()
-    years = [str(y) for y in range(2016, 2026)]
+    years = [str(y) for y in range(2018, 2026)]
     tot = collections.Counter(r["year"] for r in R)
     fig, (a, b) = plt.subplots(2, 1, figsize=(width(1), 4.9), gridspec_kw=dict(height_ratios=[1, 1.45], hspace=0.5))
     bars = a.bar(years, [tot[y] for y in years], color=NEUTRAL, width=0.55, zorder=3)
@@ -854,7 +852,7 @@ def make_fig_arch_year():
 # Figure 12: fig_modality_family
 # =============================================================================
 def make_fig_modality_family():
-    """Input modalities per architecture family, 44 models (34 paradigm-table models + 10 landmark
+    """Input modalities per architecture family, 42 models (32 paradigm-table models + 10 landmark
     fusion models). A model is counted once for every modality category it uses.
     Bars use the fixed data-type colours and hatching of style.MODALITY. Read from models_coded.csv."""
     reset_style()

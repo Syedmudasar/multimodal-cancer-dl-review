@@ -5,7 +5,7 @@ Code and data that reproduce every figure of the review
 > *Multimodal deep learning for cancer diagnosis and prognosis: A methodological review of architectures,
 > fusion strategies, and foundation models* (submitted to *Neurocomputing*).
 
-The review charts 52 published models (34 models of the six architecture tables, 10 landmark multimodal
+The review charts 50 published models (32 models of the six architecture tables, 10 landmark multimodal
 fusion models, and 8 pathology foundation models). Every count in the statistics figures is computed
 from `data/models_coded.csv`, so a figure can be checked or updated by editing that file and re-running
 the scripts.
@@ -39,7 +39,7 @@ hpc/
 | 5 | `fig3_architectures.py` | The six architecture families |
 | 6 | `fig_foundation_models.py` | Pretraining scale and evaluation breadth of pathology foundation models |
 | 7 | `fig4_hexafuse.py` | Proposed model (HexaFuse) |
-| 8 | `fig_tasks.py` | Clinical tasks of the 44 task-specific models |
+| 8 | `fig_tasks.py` | Clinical tasks of the 42 task-specific models |
 | 9 | `fig_task_family.py` | Clinical tasks per architecture family |
 | 10 | `fig_arch_pie.py` | Models per architecture type |
 | 11 | `fig_arch_year.py` | Models per year, overall and per architecture family |
