@@ -18,7 +18,8 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 plt.rcParams.update({"font.family": "serif",
                      "font.serif": ["Liberation Serif", "Times New Roman", "Nimbus Roman", "DejaVu Serif"],
                      "pdf.fonttype": 42, "ps.fonttype": 42})
-INK, FILL_HEAD = "black", "#e6e6e6"
+INK = "black"
+HEAD_FILL = ["#F6CFCB", "#FBE6A6", "#CBE8D3"]  # challenges, opportunities, prospects
 
 ROWS = [
     ("Limited external validation",
@@ -48,8 +49,8 @@ fig, ax = plt.subplots(figsize=(10.5, 6.6))
 ax.set_xlim(-0.1, xs[2] + W + 0.1); ax.axis("off")
 
 top = len(ROWS) * (H + GAP_Y) + 0.15
-for x, head in zip(xs, HEADS):
-    ax.add_patch(FancyBboxPatch((x, top), W, 0.55, boxstyle="square,pad=0", fc=FILL_HEAD, ec=INK, lw=0.9))
+for x, head, hf in zip(xs, HEADS, HEAD_FILL):
+    ax.add_patch(FancyBboxPatch((x, top), W, 0.55, boxstyle="square,pad=0", fc=hf, ec=INK, lw=0.9))
     ax.text(x + W / 2, top + 0.275, head, ha="center", va="center", fontsize=11.5, fontweight="bold")
 
 for r, row in enumerate(ROWS):

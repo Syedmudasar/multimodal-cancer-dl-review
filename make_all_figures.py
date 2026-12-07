@@ -69,10 +69,17 @@ TASK_ORDER = ["Diagnosis/classification", "Prognosis/survival", "Diagnosis and p
               "Treatment response/planning", "Biomarker discovery"]
 TASK_LABEL = ["Diagnosis or classification", "Prognosis or survival", "Diagnosis and prognosis",
               "Treatment response or planning", "Biomarker discovery"]
-TASK_COLOUR = ["#3F007D", "#6A51A3", "#9E9AC8", "#CBC9E2", "#F2F0F7"]
-TASK_TEXT = ["white", "white", "black", "black", "black"]
+TASK_COLOUR = ["#3A6FD8", "#2E8B4A", "#6A51A3", "#E8A800", "#D9483B"]
+TASK_TEXT = ["white", "white", "white", "black", "white"]
 NEUTRAL = "#3C4A5A"          # single-series bars
 GRID = "#D9D9D9"
+ACCENT = "#3A6FD8"           # primary coloured bars
+ACCENT2 = "#2E8B4A"          # secondary coloured bars
+FAMILY_COLOUR = {
+    "CNN": "#D9483B", "RNN": "#3A6FD8", "Transformer": "#2E8B4A",
+    "Autoencoder": "#E8A800", "GNN": "#6A51A3", "LLM": "#0C9CA3",
+    "Landmark fusion": "#8C5A2B", "Foundation model": "#C44E9A",
+}
 
 FAMILY_ORDER = ["CNN", "RNN", "Transformer", "Autoencoder", "GNN", "LLM",
                 "Landmark fusion", "Foundation model"]
@@ -277,7 +284,7 @@ def make_fig_sources():
     assert sum(YEARS.values()) == 152 and sum(PUBLISHERS.values()) == 152
 
     fig, (a, b) = plt.subplots(1, 2, figsize=(width(1), 2.9), gridspec_kw=dict(width_ratios=[1.1, 1], wspace=0.55))
-    bars = a.bar(list(YEARS), list(YEARS.values()), color=NEUTRAL, width=0.62, zorder=3)
+    bars = a.bar(list(YEARS), list(YEARS.values()), color=ACCENT, width=0.62, zorder=3)
     a.bar_label(bars, padding=1.5, fontsize=7.5)
     a.set_xlabel("Year"); a.set_ylabel("Number of reviewed sources"); a.set_ylim(0, 54); grid_y(a)
     a.tick_params(axis="x", length=0)
@@ -285,7 +292,7 @@ def make_fig_sources():
     a.set_title("(a)", y=-0.42)
 
     items = sorted(PUBLISHERS.items(), key=lambda kv: (kv[0] != "Other or no DOI", kv[1]))
-    bars = b.barh([k for k, _ in items], [v for _, v in items], color=NEUTRAL, height=0.62, zorder=3)
+    bars = b.barh([k for k, _ in items], [v for _, v in items], color=ACCENT2, height=0.62, zorder=3)
     b.bar_label(bars, padding=1.5, fontsize=7.5)
     b.set_xlabel("Number of reviewed sources"); b.set_xlim(0, 38); grid_x(b)
     b.tick_params(axis="y", length=0)
@@ -462,9 +469,9 @@ def make_fig3_architectures():
     K, LW, FS = "black", 0.8, 8.3
     GREY = "#e6e6e6"                       # inputs and outputs
 
-    W, H = 7.2, 9.0
+    W, H = 7.6, 7.9
     fig = plt.figure(figsize=(W, H))
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(2.45, 10.35); ax.axis("off")
 
     class Box:
         def __init__(self, cx, cy, w, h, text, fc="white"):
@@ -506,74 +513,83 @@ def make_fig3_architectures():
         line((xbus, min(ys)), (xbus, max(ys)))
         arrow((xbus, target.cy), target.L)
 
+    OUTW = 1.7
+    def splitout(src, diag_label, prog_label, cx_out):
+        """Replace a single output with two stacked grey boxes: Diagnosis (upper), Prognosis (lower)."""
+        y = src.cy
+        xb = src.R[0] + 0.16
+        diag = Box(cx_out, y + 0.26, OUTW, 0.34, diag_label, GREY)
+        prog = Box(cx_out, y - 0.26, OUTW, 0.34, prog_label, GREY)
+        line(src.R, (xb, y))
+        line((xb, diag.cy), (xb, prog.cy))
+        arrow((xb, diag.cy), diag.L)
+        arrow((xb, prog.cy), prog.L)
+        return diag, prog
+
     # ------------------------------------------------------------------ (a) CNN (imaging)
-    title(8.55, "(a) Convolutional neural network (imaging)")
-    ay = 8.17
-    a_in = Box(0.98, ay, 1.55, 0.42, "Histopathology or\nCT / MRI image", T_HIS)
-    a1   = Box(3.05, ay, 1.55, 0.42, "Convolution +\npooling blocks")
-    a2   = Box(4.82, ay, 1.30, 0.42, "Fully connected\nlayer")
-    a_o  = Box(6.45, ay, 1.60, 0.42, "Tumour vs normal,\nsubtype; risk score", GREY)
-    for p, q in ((a_in, a1), (a1, a2), (a2, a_o)):
-        arrow(p.R, q.L)
+    title(10.00, "(a) Convolutional neural network (imaging)")
+    ya = 9.57
+    a_in = Box(0.98, ya, 1.55, 0.40, "Histopathology or\nCT / MRI image", T_HIS)
+    a1   = Box(3.00, ya, 1.55, 0.40, "Convolution +\npooling blocks")
+    a2   = Box(4.75, ya, 1.30, 0.40, "Fully connected\nlayer")
+    arrow(a_in.R, a1.L); arrow(a1.R, a2.L)
+    splitout(a2, "Diagnosis:\ntumour, subtype", "Prognosis:\nrisk, survival", 6.5)
 
     # ------------------------------------------------------------------ (b) Recurrent network
-    title(7.15, "(b) Recurrent network (LSTM / GRU)")
-    by = 6.77
-    b_in = Box(0.98, by, 1.55, 0.42, "Expression series /\nclinical time-series", T_OMI)
-    b1   = Box(3.05, by, 1.45, 0.42, "LSTM / GRU\nlayers")
-    b2   = Box(4.80, by, 1.35, 0.42, "Sequence\nrepresentation")
-    b_o  = Box(6.45, by, 1.60, 0.42, "Cancer type/subtype;\nrecurrence, survival", GREY)
-    for p, q in ((b_in, b1), (b1, b2), (b2, b_o)):
-        arrow(p.R, q.L)
+    title(8.82, "(b) Recurrent network (LSTM / GRU)")
+    yb = 8.39
+    b_in = Box(0.98, yb, 1.55, 0.40, "Expression series /\nclinical time-series", T_OMI)
+    b1   = Box(3.00, yb, 1.45, 0.40, "LSTM / GRU\nlayers")
+    b2   = Box(4.75, yb, 1.30, 0.40, "Sequence\nrepresentation")
+    arrow(b_in.R, b1.L); arrow(b1.R, b2.L)
+    splitout(b2, "Diagnosis:\ntype / subtype", "Prognosis:\nrecurrence, survival", 6.5)
 
     # ------------------------------------------------------------------ (c) Transformer
-    title(5.75, "(c) Transformer (self-attention)")
-    cyt = 5.37
-    c_in = Box(0.98, cyt, 1.55, 0.42, "WSI patches or\ngene-set tokens", T_HIS)
-    c1   = Box(3.05, cyt, 1.55, 0.42, "Self-attention\nencoder ($\\times N$)")
-    c2   = Box(4.82, cyt, 1.30, 0.42, "Pooled [CLS]\ntoken")
-    c_o  = Box(6.45, cyt, 1.60, 0.42, "Subtype (diagnosis);\nrisk (prognosis)", GREY)
-    for p, q in ((c_in, c1), (c1, c2), (c2, c_o)):
-        arrow(p.R, q.L)
+    title(7.64, "(c) Transformer (self-attention)")
+    yc = 7.21
+    c_in = Box(0.98, yc, 1.55, 0.40, "WSI patches or\ngene-set tokens", T_HIS)
+    c1   = Box(3.00, yc, 1.55, 0.40, "Self-attention\nencoder ($\\times N$)")
+    c2   = Box(4.75, yc, 1.30, 0.40, "Pooled [CLS]\ntoken")
+    arrow(c_in.R, c1.L); arrow(c1.R, c2.L)
+    splitout(c2, "Diagnosis:\nsubtype", "Prognosis:\nrisk score", 6.5)
 
     # ------------------------------------------------------------------ (d) Autoencoder fusion
-    title(4.72, "(d) Autoencoder-based fusion")
-    d_in = [Box(0.85, 4.34, 1.15, 0.34, "Histopathology\nimage", T_HIS),
-            Box(0.85, 3.86, 1.15, 0.34, "Gene\nexpression", T_OMI)]
-    d_en = [Box(2.65, 4.34, 1.15, 0.34, "Image encoder"), Box(2.65, 3.86, 1.15, 0.34, "VAE encoder")]
+    title(6.58, "(d) Autoencoder-based fusion")
+    yd = 6.03
+    d_in = [Box(0.90, yd + 0.24, 1.25, 0.34, "Histopathology\nimage", T_HIS),
+            Box(0.90, yd - 0.24, 1.25, 0.34, "Gene\nexpression", T_OMI)]
+    d_en = [Box(2.70, yd + 0.24, 1.25, 0.34, "Image encoder"),
+            Box(2.70, yd - 0.24, 1.25, 0.34, "VAE encoder")]
     for a, b in zip(d_in, d_en):
         arrow(a.R, b.L)
-    d_f = Box(4.60, 4.10, 1.15, 0.36, "Attention\nfusion")
-    merge(d_en, d_f, 3.60)
-    d_o = Box(6.35, 4.10, 1.30, 0.36, "Diagnosis and\nprognosis", GREY)
-    arrow(d_f.R, d_o.L)
+    d_f = Box(4.45, yd, 1.20, 0.38, "Attention\nfusion")
+    merge(d_en, d_f, 3.55)
+    splitout(d_f, "Diagnosis\n(subtype)", "Prognosis\n(risk, survival)", 6.5)
 
     # ------------------------------------------------------------------ (e) GNN
-    title(3.30, "(e) Graph neural network")
-    e_in = [Box(0.75, 2.92, 0.95, 0.34, "Gene\nexpression", T_OMI),
-            Box(0.75, 2.44, 0.95, 0.34, "Histology\npatches", T_HIS)]
-    e_g = Box(2.40, 2.68, 1.35, 0.50, "Graph construction\n(similarity, prior\nknowledge)")
-    merge(e_in, e_g, 1.48)
-    e_c = Box(4.00, 2.68, 1.25, 0.40, "Graph convolution\n" + r"layers ($\times 3$)")
-    e_r = Box(5.38, 2.68, 1.00, 0.40, "Global readout\n/ pooling")
-    e_o = Box(6.56, 2.68, 1.10, 0.40, "Classifier\n(subtype, risk)", GREY)
-    for a, b in ((e_g, e_c), (e_c, e_r), (e_r, e_o)):
-        arrow(a.R, b.L)
+    title(5.40, "(e) Graph neural network")
+    ye = 4.85
+    e_in = [Box(0.82, ye + 0.24, 1.05, 0.34, "Gene\nexpression", T_OMI),
+            Box(0.82, ye - 0.24, 1.05, 0.34, "Histology\npatches", T_HIS)]
+    e_g = Box(2.45, ye, 1.45, 0.44, "Graph construction\n(similarity, prior\nknowledge)")
+    merge(e_in, e_g, 1.55)
+    e_c = Box(4.45, ye, 1.55, 0.44, "Graph convolution\n+ global readout")
+    arrow(e_g.R, e_c.L)
+    splitout(e_c, "Diagnosis:\nsubtype", "Prognosis:\nrisk", 6.5)
 
     # ------------------------------------------------------------------ (f) LLM pipeline
-    title(1.86, "(f) Large-language-model pipeline")
-    fy = [1.48, 1.00, 0.52]
-    f_in = [Box(0.80, y, 1.05, 0.34, t, c) for y, t, c in zip(fy, [
+    title(4.22, "(f) Large-language-model pipeline")
+    yf = 3.30
+    fy = [yf + 0.48, yf, yf - 0.48]
+    f_in = [Box(0.85, y, 1.25, 0.34, t, c) for y, t, c in zip(fy, [
         "Clinical text\n(EHR, notes)", "Genomic data", "Imaging data"], [T_CLI, T_OMI, T_RAD])]
-    f_en = [Box(2.45, y, 1.20, 0.34, t) for y, t in zip(fy, [
-        "Tokenization and\nembedding", "Gene encoder", "Image feature\nextractor"])]
+    f_en = [Box(2.55, y, 1.35, 0.34, t) for y, t in zip(fy, [
+        "Tokenization +\nembedding", "Gene encoder", "Image feature\nextractor"])]
     for a, b in zip(f_in, f_en):
         arrow(a.R, b.L)
-    f_f = Box(4.15, fy[1], 1.25, 0.40, "Multimodal fusion\n(concat. / attention)")
-    merge(f_en, f_f, 3.28)
-    f_l = Box(5.53, fy[1], 1.00, 0.40, "Fine-tuned LLM\n(transformer)")
-    f_o = Box(6.62, fy[1], 0.90, 0.40, "Diagnosis and\nprognosis", GREY)
-    arrow(f_f.R, f_l.L); arrow(f_l.R, f_o.L)
+    f_m = Box(4.55, yf, 1.80, 0.44, "Multimodal fusion +\nfine-tuned LLM")
+    merge(f_en, f_m, 3.42)
+    splitout(f_m, "Diagnosis", "Prognosis", 6.5)
 
     for ext, kw in (("png", dict(dpi=600)), ("pdf", {}),
                     ("tiff", dict(dpi=600, pil_kwargs={"compression": "tiff_lzw"}))):
@@ -836,7 +852,7 @@ def make_fig_arch_pie():
     labels = {"Landmark fusion": "Landmark multimodal fusion model", "Foundation model": "Pathology foundation model"}
     fams = FAMILY_ORDER[::-1]
     fig, ax = plt.subplots(figsize=(width(0.8), 2.5))
-    bars = ax.barh([labels.get(f, f) for f in fams], [c[f] for f in fams], color=NEUTRAL, height=0.62, zorder=3)
+    bars = ax.barh([labels.get(f, f) for f in fams], [c[f] for f in fams], color=[FAMILY_COLOUR[f] for f in fams], height=0.62, zorder=3)
     ax.bar_label(bars, labels=[f"{c[f]} ({c[f] / len(R):.0%})" for f in fams], padding=2, fontsize=7.5)
     ax.set_xlabel("Number of models (n = 50)"); ax.set_xlim(0, 12); grid_x(ax); ax.tick_params(axis="y", length=0)
     save(fig, "fig_arch_pie")
@@ -854,13 +870,13 @@ def make_fig_arch_year():
     years = [str(y) for y in range(2018, 2026)]
     tot = collections.Counter(r["year"] for r in R)
     fig, (a, b) = plt.subplots(2, 1, figsize=(width(1), 4.9), gridspec_kw=dict(height_ratios=[1, 1.45], hspace=0.5))
-    bars = a.bar(years, [tot[y] for y in years], color=NEUTRAL, width=0.55, zorder=3)
+    bars = a.bar(years, [tot[y] for y in years], color=ACCENT, width=0.55, zorder=3)
     a.bar_label(bars, padding=1.5, fontsize=7.5); a.set_ylim(0, 20); grid_y(a)
     a.set_ylabel("Number of models"); a.tick_params(axis="x", length=0)
     a.set_title("(a)", y=-0.34)
 
     M = np.array([[sum(1 for r in R if r["family"] == f and r["year"] == y) for y in years] for f in FAMILY_ORDER])
-    cmap = LinearSegmentedColormap.from_list("g", ["#FFFFFF", "#3C4A5A"])
+    cmap = LinearSegmentedColormap.from_list("g", ["#FFFFFF", "#3A6FD8"])
     b.imshow(M, cmap=cmap, vmin=0, vmax=M.max() * 1.15, aspect="auto")
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
@@ -921,7 +937,7 @@ def make_fig_landmark_repro():
     ]
     fig, ax = plt.subplots(figsize=(width(0.9), 2.3))
     labs = [k for k, _ in IND][::-1]; v = [n for _, n in IND][::-1]
-    bars = ax.barh(labs, v, color=NEUTRAL, height=0.6, zorder=3)
+    bars = ax.barh(labs, v, color=ACCENT, height=0.6, zorder=3)
     ax.bar_label(bars, labels=[f"{n}/10" for n in v], padding=2, fontsize=7.5)
     ax.set_xlim(0, 10.8); ax.set_xticks(range(0, 11)); grid_x(ax)
     ax.set_xlabel("Number of landmark fusion models (of 10)"); ax.tick_params(axis="y", length=0)
@@ -942,7 +958,8 @@ def make_fig_challenges():
     plt.rcParams.update({"font.family": "serif",
                          "font.serif": ["Liberation Serif", "Times New Roman", "Nimbus Roman", "DejaVu Serif"],
                          "pdf.fonttype": 42, "ps.fonttype": 42})
-    INK, FILL_HEAD = "black", "#e6e6e6"
+    INK = "black"
+    HEAD_FILL = ["#F6CFCB", "#FBE6A6", "#CBE8D3"]  # challenges, opportunities, prospects
 
     ROWS = [
         ("Limited external validation",
@@ -972,8 +989,8 @@ def make_fig_challenges():
     ax.set_xlim(-0.1, xs[2] + W + 0.1); ax.axis("off")
 
     top = len(ROWS) * (H + GAP_Y) + 0.15
-    for x, head in zip(xs, HEADS):
-        ax.add_patch(FancyBboxPatch((x, top), W, 0.55, boxstyle="square,pad=0", fc=FILL_HEAD, ec=INK, lw=0.9))
+    for x, head, hf in zip(xs, HEADS, HEAD_FILL):
+        ax.add_patch(FancyBboxPatch((x, top), W, 0.55, boxstyle="square,pad=0", fc=hf, ec=INK, lw=0.9))
         ax.text(x + W / 2, top + 0.275, head, ha="center", va="center", fontsize=11.5, fontweight="bold")
 
     for r, row in enumerate(ROWS):

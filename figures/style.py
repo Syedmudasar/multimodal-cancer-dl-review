@@ -45,10 +45,17 @@ TASK_ORDER = ["Diagnosis/classification", "Prognosis/survival", "Diagnosis and p
               "Treatment response/planning", "Biomarker discovery"]
 TASK_LABEL = ["Diagnosis or classification", "Prognosis or survival", "Diagnosis and prognosis",
               "Treatment response or planning", "Biomarker discovery"]
-TASK_COLOUR = ["#3F007D", "#6A51A3", "#9E9AC8", "#CBC9E2", "#F2F0F7"]
-TASK_TEXT = ["white", "white", "black", "black", "black"]
+TASK_COLOUR = ["#3A6FD8", "#2E8B4A", "#6A51A3", "#E8A800", "#D9483B"]
+TASK_TEXT = ["white", "white", "white", "black", "white"]
 NEUTRAL = "#3C4A5A"          # single-series bars
 GRID = "#D9D9D9"
+ACCENT = "#3A6FD8"           # primary coloured bars
+ACCENT2 = "#2E8B4A"          # secondary coloured bars
+FAMILY_COLOUR = {
+    "CNN": "#D9483B", "RNN": "#3A6FD8", "Transformer": "#2E8B4A",
+    "Autoencoder": "#E8A800", "GNN": "#6A51A3", "LLM": "#0C9CA3",
+    "Landmark fusion": "#8C5A2B", "Foundation model": "#C44E9A",
+}
 
 FAMILY_ORDER = ["CNN", "RNN", "Transformer", "Autoencoder", "GNN", "LLM",
                 "Landmark fusion", "Foundation model"]
