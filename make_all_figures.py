@@ -165,65 +165,99 @@ MODELS_CSV = """id,source_table,model,citation_key,year,family,task,genomics_omi
 # Figure 1: fig_flow
 # =============================================================================
 def make_fig_flow():
-    """Review flow diagram (identification -> screening -> inclusion), drawn at printed size
-    (6.5 in wide, text 7-8 pt).
-
-    Record-level counts at identification and screening were not kept for this review, so
-    those boxes show the procedure only. If the search is re-run and counts are recorded,
-    fill in N_IDENTIFIED / N_AFTER_DEDUP / N_FULLTEXT below and re-run this script."""
+    """Review flow diagram in the PRISMA 2020 style (identification, screening, included),
+    drawn at printed width. Record-level counts at identification and screening were not
+    kept for this methodological review, so those boxes describe the step and the inclusion
+    stage is the only one quantified."""
     reset_style()
-    N_IDENTIFIED = None
-    N_AFTER_DEDUP = None
-    N_FULLTEXT = None
     N_INCLUDED = 152
     N_MODELS, N_FUSION, N_FM, N_DATA = 32, 10, 8, 5
     N_CODE = "17 of 18"
 
-    def n(v):
-        return "(n = {})".format(v) if v is not None else "(n not recorded)"
+    # soft, print-friendly colours matching the paper
+    BLUE_B, BLUE_F = "#3A6FD8", "#E7EEFB"      # identification
+    GREEN_B, GREEN_F = "#2E8B4A", "#E6F3EB"    # screening
+    PURPLE_B, PURPLE_F = "#6A51A3", "#EEEAF5"  # included
+    AMBER_B, AMBER_F = "#C98A00", "#FBF1D6"    # excluded / criteria
+    INK = "#222222"
 
-    W, H = 6.5, 4.55
+    W, H = 6.6, 5.0
     fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 
-    def box(x, y, w, h, text, fs=7.5, lw=0.8):
-        ax.add_patch(Rectangle((x, y), w, h, fc="white", ec="black", lw=lw))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, linespacing=1.3)
+    def box(x, y, w, h, text, fc, ec, fs=7.4, bold=False, align="center"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.06",
+                                    fc=fc, ec=ec, lw=1.0))
+        ha = {"center": "center", "left": "left"}[align]
+        tx = x + w / 2 if align == "center" else x + 0.1
+        ax.text(tx, y + h / 2, text, ha=ha, va="center", fontsize=fs, color=INK,
+                linespacing=1.3, fontweight="bold" if bold else "normal")
 
-    def arrow(x0, y0, x1, y1):
-        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                    arrowprops=dict(arrowstyle="-|>", color="black", lw=0.8, mutation_scale=8, shrinkA=0, shrinkB=0))
+    def band(y, h, lab, color):
+        ax.add_patch(FancyBboxPatch((0.05, y), 0.42, h, boxstyle="round,pad=0,rounding_size=0.05",
+                                    fc=color, ec="none"))
+        ax.text(0.26, y + h / 2, lab, rotation=90, ha="center", va="center",
+                fontsize=8.5, color="white", fontweight="bold")
 
-    for y, h, lab in ((3.45, 1.05, "Identification"), (1.95, 1.40, "Screening"), (0.05, 1.80, "Inclusion")):
-        ax.add_patch(FancyBboxPatch((0.04, y), 0.26, h, boxstyle="round,pad=0,rounding_size=0.05",
-                                    fc="#E6E6E6", ec="#888888", lw=0.6))
-        ax.text(0.17, y + h / 2, lab, rotation=90, ha="center", va="center", fontsize=8)
+    def varrow(x, y0, y1):
+        ax.annotate("", xy=(x, y1), xytext=(x, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1, mutation_scale=11, shrinkA=0, shrinkB=0))
 
-    X0, CW = 0.42, 2.95          # main column
-    box(X0, 3.50, CW, 0.95, "Records from 12 bibliographic sources\n(IEEE Xplore, ScienceDirect, SpringerLink,\n"
-        "PubMed/PMC, Wiley, MDPI, Nature Portfolio, Frontiers,\nPLOS, ACM DL, arXiv, other journals) " + n(N_IDENTIFIED), fs=7.4)
-    box(3.55, 3.70, 1.20, 0.60, "Backward citation\nsearching of\nincluded reviews", fs=7.4)
-    box(X0, 2.75, CW, 0.50, "Records screened on title and abstract\nafter removing duplicates " + n(N_AFTER_DEDUP))
-    box(X0, 2.02, CW, 0.45, "Full texts assessed for eligibility\n" + n(N_FULLTEXT))
-    box(X0, 1.12, CW, 0.50, "Sources included in the review\n(n = {})".format(N_INCLUDED), fs=8, lw=1.1)
-    box(X0, 0.10, 1.40, 0.72, "Models charted in the\nsix paradigm tables\n(n = {})".format(N_MODELS), fs=7.4)
-    box(X0 + 1.55, 0.10, 1.40, 0.72, "Landmark fusion (n = {}),\nfoundation models\n(n = {}), datasets (n = {})".format(N_FUSION, N_FM, N_DATA), fs=7.4)
-    box(3.80, 1.12, 2.62, 0.50, "Landmark models with public\ncode or weights ({})".format(N_CODE), fs=7.5, lw=1.1)
+    def harrow(x0, x1, y):
+        ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1, mutation_scale=11, shrinkA=0, shrinkB=0))
 
-    xm = X0 + CW / 2
-    arrow(xm, 3.50, xm, 3.25); arrow(3.55, 3.95, X0 + CW, 3.10)
-    arrow(xm, 2.75, xm, 2.47); arrow(xm, 2.02, xm, 1.62)
-    arrow(X0 + 0.70, 1.12, X0 + 0.70, 0.82); arrow(X0 + 2.25, 1.12, X0 + 2.25, 0.82); arrow(X0 + CW, 1.37, 3.80, 1.37)
+    XC, CW = 0.90, 3.35       # central spine column
+    XR, RW = 4.55, 1.95       # right-hand column (sources in / exclusions / criteria)
 
-    crit = ("Eligibility criteria\n"
-            "1. Deep learning applied to, or reviewed\n    for, cancer diagnosis, subtyping,\n    prognosis, or survival\n"
-            "2. Imaging, omics, clinical, or text data\n"
-            "3. Journal article, conference paper,\n    or preprint\n"
+    # phase bands
+    band(3.72, 1.18, "Identification", BLUE_B)
+    band(1.78, 1.80, "Screening", GREEN_B)
+    band(0.08, 1.52, "Included", PURPLE_B)
+
+    # identification
+    box(XC, 3.95, CW, 0.78,
+        "Records identified from 12 bibliographic\ndatabases (IEEE Xplore, ScienceDirect,\nSpringerLink, PubMed/PMC, Wiley, MDPI,\nNature Portfolio, Frontiers, PLOS, ACM DL,\narXiv, and other journals)", BLUE_F, BLUE_B, fs=7.1)
+    box(XR, 4.10, RW, 0.55, "Records added by\nbackward citation\nsearching of reviews", BLUE_F, BLUE_B, fs=7.1)
+    harrow(XR, XC + CW, 4.34)
+
+    # screening
+    box(XC, 2.95, CW, 0.55, "Records screened on title and abstract\nafter duplicates were removed\n(count not recorded)", GREEN_F, GREEN_B, fs=7.2)
+    box(XR, 3.00, RW, 0.50, "Records excluded:\noff topic, not deep\nlearning, not cancer", AMBER_F, AMBER_B, fs=7.1)
+    harrow(XC + CW, XR, 3.22)
+
+    box(XC, 1.90, CW, 0.52, "Full-text articles assessed against\nthe eligibility criteria\n(count not recorded)", GREEN_F, GREEN_B, fs=7.2)
+    crit = ("Eligibility criteria:\n"
+            "1. DL for cancer diagnosis,\n   subtyping, prognosis, survival\n"
+            "2. Imaging, omics, clinical, or text\n"
+            "3. Journal, conference, or preprint\n"
             "4. English language\n"
-            "5. Enough detail to chart modality,\n    architecture, task, and evaluation\n"
-            "6. Not a duplicate of an included study")
-    ax.add_patch(Rectangle((3.80, 2.20), 2.62, 1.40, fc="white", ec="black", lw=0.8))
-    ax.text(3.90, 3.53, crit, ha="left", va="top", fontsize=7.4, linespacing=1.25)
+            "5. Enough detail to chart the model\n"
+            "6. Not a duplicate")
+    ax.add_patch(FancyBboxPatch((XR, 1.74), RW, 1.05, boxstyle="round,pad=0.03,rounding_size=0.06",
+                                fc=AMBER_F, ec=AMBER_B, lw=1.0))
+    ax.text(XR + 0.1, 2.75, crit, ha="left", va="top", fontsize=6.8, color=INK, linespacing=1.28)
+    harrow(XC + CW, XR, 2.16)
+
+    # included
+    box(XC, 1.00, CW, 0.52, "Studies included in the review\n(n = {})".format(N_INCLUDED),
+        PURPLE_F, PURPLE_B, fs=8.2, bold=True)
+    box(XC, 0.10, 1.60, 0.72, "Models charted in the\nsix paradigm tables\n(n = {})".format(N_MODELS),
+        PURPLE_F, PURPLE_B, fs=7.1)
+    box(XC + 1.75, 0.10, 1.60, 0.72, "Landmark fusion (n = {}),\nfoundation models (n = {}),\ndatasets (n = {})".format(N_FUSION, N_FM, N_DATA),
+        PURPLE_F, PURPLE_B, fs=7.1)
+    box(XR, 0.95, RW, 0.50, "Public code or weights\nfor {} landmark models".format(N_CODE),
+        PURPLE_F, PURPLE_B, fs=7.1)
+    harrow(XC + CW, XR, 1.20)
+
+    # vertical spine
+    xm = XC + CW / 2
+    varrow(xm, 3.95, 3.50)
+    varrow(xm, 2.95, 2.42)
+    varrow(xm, 1.90, 1.52)
+    varrow(XC + 0.80, 1.00, 0.82)
+    varrow(XC + 2.55, 1.00, 0.82)
+
     save(fig, "fig_flow")
 
 
@@ -410,7 +444,7 @@ def make_fig2_overview():
 # =============================================================================
 def make_fig3_architectures():
     """Figure 3 - The six architecture families reviewed (block diagrams).
-    (a) CNN  (b) LSTM cell  (c) Transformer encoder  (d) Autoencoder-based fusion
+    (a) CNN (imaging)  (b) RNN (LSTM/GRU)  (c) Transformer  (d) Autoencoder-based fusion
     (e) Graph neural network  (f) Large-language-model pipeline
 
     Run:  python fig3_architectures.py   (from the figures/ folder)
@@ -472,41 +506,35 @@ def make_fig3_architectures():
         line((xbus, min(ys)), (xbus, max(ys)))
         arrow((xbus, target.cy), target.L)
 
-    # ------------------------------------------------------------------ (a) CNN
-    title(8.80, "(a) Convolutional neural network")
-    row(8.42, ["Input image /\ngenomic signal", "Convolution\nlayers", "Pooling\nlayers",
-               "Fully connected\nlayer", "Prediction\noutput"], 0.30, [1.15] * 5, 0.22)
+    # ------------------------------------------------------------------ (a) CNN (imaging)
+    title(8.55, "(a) Convolutional neural network (imaging)")
+    ay = 8.17
+    a_in = Box(0.98, ay, 1.55, 0.42, "Histopathology or\nCT / MRI image", T_HIS)
+    a1   = Box(3.05, ay, 1.55, 0.42, "Convolution +\npooling blocks")
+    a2   = Box(4.82, ay, 1.30, 0.42, "Fully connected\nlayer")
+    a_o  = Box(6.45, ay, 1.60, 0.42, "Tumour vs normal,\nsubtype; risk score", GREY)
+    for p, q in ((a_in, a1), (a1, a2), (a2, a_o)):
+        arrow(p.R, q.L)
 
-    # ------------------------------------------------------------------ (b) LSTM
-    title(7.86, "(b) LSTM cell")
-    ys = [7.50, 7.10, 6.70, 6.30]
-    inp = Box(0.75, 6.90, 0.95, 0.36, r"$x_t,\ h_{t-1}$", GREY)
-    gates = [Box(2.45, y, 1.30, 0.30, t) for y, t in zip(ys, [
-        r"Forget gate  $f_t$", r"Input gate  $i_t$", r"Candidate  $\tilde{C}_t$", r"Output gate  $o_t$"])]
-    xb = 1.50                                           # distributor from the inputs
-    line(inp.R, (xb, inp.cy)); line((xb, ys[0]), (xb, ys[-1]))
-    for g in gates:
-        arrow((xb, g.cy), g.L)
-    cell = Box(4.60, ys[1], 1.95, 0.36, r"$C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$")
-    merge(gates[:3], cell, 3.35)
-    hid = Box(6.35, ys[1], 1.30, 0.36, r"$h_t = o_t \odot \tanh(C_t)$", GREY)
-    arrow(cell.R, hid.L)
-    arrow(gates[3].R, (hid.cx, ys[3]), hid.B)
-    ax.text(4.60, ys[1] + 0.50, r"$C_{t-1}$", fontsize=FS, ha="center", va="bottom")
-    arrow((4.60, ys[1] + 0.48), cell.T)
-    ax.text(4.60, ys[1] - 0.26, "cell state", fontsize=8, style="italic", ha="center", va="top")
-    ax.text(6.35, ys[1] + 0.24, "hidden state", fontsize=8, style="italic", ha="center", va="bottom")
+    # ------------------------------------------------------------------ (b) Recurrent network
+    title(7.15, "(b) Recurrent network (LSTM / GRU)")
+    by = 6.77
+    b_in = Box(0.98, by, 1.55, 0.42, "Expression series /\nclinical time-series", T_OMI)
+    b1   = Box(3.05, by, 1.45, 0.42, "LSTM / GRU\nlayers")
+    b2   = Box(4.80, by, 1.35, 0.42, "Sequence\nrepresentation")
+    b_o  = Box(6.45, by, 1.60, 0.42, "Cancer type/subtype;\nrecurrence, survival", GREY)
+    for p, q in ((b_in, b1), (b1, b2), (b2, b_o)):
+        arrow(p.R, q.L)
 
     # ------------------------------------------------------------------ (c) Transformer
-    title(5.86, "(c) Transformer encoder")
-    tb = row(5.46, ["Input\nembedding", "Positional\nencoding", "Multi-head\nself-attention", "Add &\nNorm",
-                    "Feed-forward\nnetwork", "Add &\nNorm", "Encoder\noutput"],
-             0.16, [0.82, 0.82, 0.98, 0.62, 0.98, 0.62, 0.82], 0.20)
-    x0 = tb[2].cx - tb[2].w / 2 - 0.08; x1 = tb[5].cx + tb[5].w / 2 + 0.08
-    ax.add_patch(Rectangle((x0, 5.46 - 0.27), x1 - x0, 0.54, fc="none", ec=K, lw=0.6,
-                           ls=(0, (4, 3)), zorder=1))
-    ax.text((x0 + x1) / 2, 5.46 - 0.31, r"repeated $N$ times", fontsize=8, style="italic",
-            ha="center", va="top")
+    title(5.75, "(c) Transformer (self-attention)")
+    cyt = 5.37
+    c_in = Box(0.98, cyt, 1.55, 0.42, "WSI patches or\ngene-set tokens", T_HIS)
+    c1   = Box(3.05, cyt, 1.55, 0.42, "Self-attention\nencoder ($\\times N$)")
+    c2   = Box(4.82, cyt, 1.30, 0.42, "Pooled [CLS]\ntoken")
+    c_o  = Box(6.45, cyt, 1.60, 0.42, "Subtype (diagnosis);\nrisk (prognosis)", GREY)
+    for p, q in ((c_in, c1), (c1, c2), (c2, c_o)):
+        arrow(p.R, q.L)
 
     # ------------------------------------------------------------------ (d) Autoencoder fusion
     title(4.72, "(d) Autoencoder-based fusion")
