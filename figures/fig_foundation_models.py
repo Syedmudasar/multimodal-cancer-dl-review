@@ -34,7 +34,9 @@ plt.rcParams.update({
     "axes.edgecolor": "black", "axes.linewidth": 0.8,
     "xtick.labelsize": 8, "ytick.labelsize": 8,
 })
-INK, MUTED, GRID, BAR = "black", "#333333", "#dddddd", "#4d4d4d"
+INK, MUTED, GRID = "black", "#333333", "#dddddd"
+VIS_ONLY, VIS_ONLY_E = "#3A6FD8", "#28468C"      # vision-only = blue
+VIS_LANG, VIS_LANG_E = "#2E8B4A", "#1C5A30"      # vision-language = green (hatched)
 
 # (name, year, value, vision-language?)
 SLIDES = [("CHIEF", 2024, 60_530, False), ("UNI", 2024, 100_426, False),
@@ -53,7 +55,8 @@ def title(ax, letter, text, sub):
 def bars(ax, rows, fmt):
     y = range(len(rows))
     for i, (n, yr, v, vl) in enumerate(rows):
-        ax.barh(i, v, height=0.62, color="white" if vl else BAR, edgecolor=BAR,
+        ax.barh(i, v, height=0.62, color=VIS_LANG if vl else VIS_ONLY,
+                edgecolor=VIS_LANG_E if vl else VIS_ONLY_E,
                 hatch="////" if vl else None, linewidth=0.7, zorder=3)
         ax.text(v * (1.06 if ax.get_xscale() == "log" else 1) + (0 if ax.get_xscale() == "log" else 0.6),
                 i, fmt(v), va="center", fontsize=8, color=INK)
@@ -71,8 +74,8 @@ bars(ax, TASKS, lambda v: f"{v}")
 ax.set_xlabel("Downstream tasks or benchmarks evaluated", fontsize=8)
 title(ax, "b", "Evaluation breadth", "as reported in each original paper")
 
-fig.legend(handles=[Patch(facecolor=BAR, edgecolor=BAR, label="Vision only"),
-                    Patch(facecolor="white", edgecolor=BAR, hatch="////", label="Vision–language")],
+fig.legend(handles=[Patch(facecolor=VIS_ONLY, edgecolor=VIS_ONLY_E, label="Vision only"),
+                    Patch(facecolor=VIS_LANG, edgecolor=VIS_LANG_E, hatch="////", label="Vision–language")],
            loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.07))
 
 for ext, kw in (("png", dict(dpi=600)), ("pdf", {}), ("tiff", dict(dpi=600, pil_kwargs={"compression": "tiff_lzw"}))):
