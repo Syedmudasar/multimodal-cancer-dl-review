@@ -32,7 +32,7 @@ hpc/
 
 | Fig. | Script | Content |
 |---|---|---|
-| 1 | `fig_flow.py` | Flow diagram of the review |
+| 1 | `fig_process.py` | Overview of the review process (planning, conducting, reporting) |
 | 2 | `fig_sources.py` | Reviewed sources per year and per publisher |
 | 3 | `fig_datasets.py` | Data types in each public dataset; validation design of the landmark fusion models |
 | 4 | `fig2_overview.py` | Scope of the review: data types, encoder families, fusion mechanisms, clinical tasks |
@@ -88,9 +88,8 @@ Edit the `#SBATCH` lines (partition, QoS, account) to match your cluster.
 
 * `models_coded.csv` codes each model from the description in the review's tables; `year` is the
   publication year of the cited source. Data-type columns are 1 when the model uses that data type.
-* The flow diagram reports only the inclusion stage because record-level counts were not kept at the
+* The review-process figure (`fig_process.py`) summarises the planning, conducting, and reporting stages; record-level counts were not kept at the
   identification and screening stages. If the search is re-run, set `N_IDENTIFIED`, `N_AFTER_DEDUP`,
-  and `N_FULLTEXT` in `figures/fig_flow.py`.
 * Values in `fig_foundation_models.py` and `fig_sources.py` are typed in the scripts, with their sources
   given in each script's docstring.
 
