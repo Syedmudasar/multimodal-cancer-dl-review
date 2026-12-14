@@ -20,7 +20,7 @@ for i, (col, key) in enumerate(COLS):
 multi = [sum(1 for r in R if r["family"] == f and sum(int(r[c]) for c, _ in COLS) > 1) for f in FAM]
 n = [sum(1 for r in R if r["family"] == f) for f in FAM]
 ax.set_xticks(x)
-ax.set_xticklabels([f"{f.replace(' ', chr(10))}\nn = {k}; multi: {mm}" for f, k, mm in zip(FAM, n, multi)], fontsize=7.5)
+ax.set_xticklabels([f"{f.replace(' ', chr(10))}\nn={k}\nmulti={mm}" for f, k, mm in zip(FAM, n, multi)], fontsize=7)
 ax.tick_params(axis="x", length=0); ax.set_ylabel("Models using the data type")
 ax.set_ylim(0, 11.5); grid_y(ax)
 ax.legend(loc="upper left", ncol=3, fontsize=7.5, handlelength=1.6, handleheight=1.0)

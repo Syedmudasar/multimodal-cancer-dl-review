@@ -252,7 +252,7 @@ def make_fig_sources():
     (PRISMA-ScR, SANRA, TRIPOD+AI, Saibene et al., Kvamme et al., Goldstein & Langholz, Hallmark gene sets, PAM50)."""
     reset_style()
     YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 10,
-             "2022": 12, "2023": 26, "2024": 47, "2025": 18, "2026": 4, "n.d.": 1}
+             "2022": 12, "2023": 26, "2024": 47, "2025": 18, "2026": 4, "Undated": 1}
     PUBLISHERS = {"Nature Portfolio": 37, "Springer / BMC": 23, "MDPI": 20, "Elsevier": 14, "IEEE": 15,
                   "Oxford Univ. Press": 6, "arXiv": 6, "ACM": 4, "bioRxiv / medRxiv": 2, "Wiley": 1,
                   "Other or no DOI": 24}
@@ -893,7 +893,7 @@ def make_fig_modality_family():
     multi = [sum(1 for r in R if r["family"] == f and sum(int(r[c]) for c, _ in COLS) > 1) for f in FAM]
     n = [sum(1 for r in R if r["family"] == f) for f in FAM]
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{f.replace(' ', chr(10))}\nn = {k}; multi: {mm}" for f, k, mm in zip(FAM, n, multi)], fontsize=7.5)
+    ax.set_xticklabels([f"{f.replace(' ', chr(10))}\nn={k}\nmulti={mm}" for f, k, mm in zip(FAM, n, multi)], fontsize=7)
     ax.tick_params(axis="x", length=0); ax.set_ylabel("Models using the data type")
     ax.set_ylim(0, 11.5); grid_y(ax)
     ax.legend(loc="upper left", ncol=3, fontsize=7.5, handlelength=1.6, handleheight=1.0)

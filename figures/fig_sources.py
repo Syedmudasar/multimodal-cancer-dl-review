@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from style import save, grid_y, grid_x, width, ACCENT, ACCENT2
 
 YEARS = {"≤2015": 5, "2016": 5, "2017": 4, "2018": 5, "2019": 8, "2020": 7, "2021": 10,
-         "2022": 12, "2023": 26, "2024": 47, "2025": 18, "2026": 4, "n.d.": 1}
+         "2022": 12, "2023": 26, "2024": 47, "2025": 18, "2026": 4, "Undated": 1}
 PUBLISHERS = {"Nature Portfolio": 37, "Springer / BMC": 23, "MDPI": 20, "Elsevier": 14, "IEEE": 15,
               "Oxford Univ. Press": 6, "arXiv": 6, "ACM": 4, "bioRxiv / medRxiv": 2, "Wiley": 1,
               "Other or no DOI": 24}
